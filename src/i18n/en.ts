@@ -474,6 +474,7 @@ The district ${district} has provided us with additional information on the indi
 		publicPumps: "Public pumps",
 		myAdoptedTrees: "My adopted trees",
 		allAdoptedTrees: "Adopted trees",
+		sponsoredTrees: "Trees with a sponsorship",
 		lastWateredTrees: "Previously watered trees",
 		treeAge: "Tree age",
 		show: "Show",

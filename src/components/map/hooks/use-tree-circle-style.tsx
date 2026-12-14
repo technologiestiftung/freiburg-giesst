@@ -14,7 +14,12 @@ export function useTreeCircleStyle() {
 		TREE_GRAY_COLOR,
 		TREE_ORANGE_COLOR,
 		TREE_YELLOW_COLOR,
+		TREE_SPONSORED_COLOR,
 	} = useMapConstants();
+
+	// Tileset property `baumpate` ("True"/"False") comes from trees.baumpate:
+	// the tree has a Baumpatenschaft (sponsorship by the city), not an app adoption.
+	const isSponsoredExpression: Expression = ["==", ["get", "baumpate"], "True"];
 
 	const circleRadius: {
 		base: number;
@@ -43,6 +48,8 @@ export function useTreeCircleStyle() {
 		fullConfig.theme.colors["gdk-blue"],
 		["boolean", ["feature-state", "select"], false],
 		fullConfig.theme.colors["gdk-blue"],
+		isSponsoredExpression,
+		TREE_SPONSORED_COLOR,
 		"#000000",
 	] as Expression;
 
@@ -57,6 +64,8 @@ export function useTreeCircleStyle() {
 			2,
 			["boolean", ["feature-state", "select"], false],
 			2,
+			isSponsoredExpression,
+			1,
 			0,
 		],
 		18,
@@ -66,6 +75,8 @@ export function useTreeCircleStyle() {
 			6,
 			["boolean", ["feature-state", "select"], false],
 			6,
+			isSponsoredExpression,
+			2,
 			0,
 		],
 		20,
@@ -75,13 +86,15 @@ export function useTreeCircleStyle() {
 			10,
 			["boolean", ["feature-state", "select"], false],
 			10,
+			isSponsoredExpression,
+			3,
 			0,
 		],
 	] as Expression;
 
 	const isInVegetationPeriod = useIsInVegetationPeriod();
 
-	const filteredCircleColor = ({
+	const baseFilteredCircleColor = ({
 		isSomeFilterActive,
 		areOnlyAllAdoptedTreesVisible,
 		areLastWateredTreesVisible,
@@ -237,6 +250,19 @@ export function useTreeCircleStyle() {
 			 */
 			TREE_GRAY_COLOR,
 		];
+	};
+
+	const filteredCircleColor = (
+		params: Parameters<typeof baseFilteredCircleColor>[0] & {
+			areSponsoredTreesVisible: boolean;
+		},
+	): Expression => {
+		const expression = baseFilteredCircleColor(params);
+		if (!params.areSponsoredTreesVisible) {
+			return expression;
+		}
+		// Only trees with a Baumpatenschaft keep their color, all others are grayed out
+		return ["case", isSponsoredExpression, expression, TREE_GRAY_COLOR];
 	};
 
 	return {

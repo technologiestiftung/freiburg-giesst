@@ -27,6 +27,7 @@ export function useMapTreesInteraction(map: mapboxgl.Map | undefined) {
 		treeAgeRange,
 		areOnlyAllAdoptedTreesVisible,
 		areLastWateredTreesVisible,
+		areSponsoredTreesVisible,
 		lat,
 		lng,
 		zoom,
@@ -56,6 +57,7 @@ export function useMapTreesInteraction(map: mapboxgl.Map | undefined) {
 					isSomeFilterActive: isSomeFilterActive(),
 					areOnlyAllAdoptedTreesVisible,
 					areLastWateredTreesVisible,
+					areSponsoredTreesVisible,
 					treeAgeRange,
 				}),
 			);
@@ -70,6 +72,7 @@ export function useMapTreesInteraction(map: mapboxgl.Map | undefined) {
 					isSomeFilterActive: isSomeFilterActive(),
 					areOnlyAllAdoptedTreesVisible,
 					areLastWateredTreesVisible,
+					areSponsoredTreesVisible,
 					treeAgeRange,
 				}),
 			);
@@ -78,6 +81,7 @@ export function useMapTreesInteraction(map: mapboxgl.Map | undefined) {
 		map,
 		areOnlyAllAdoptedTreesVisible,
 		areLastWateredTreesVisible,
+		areSponsoredTreesVisible,
 		treeAgeRange,
 	]);
 

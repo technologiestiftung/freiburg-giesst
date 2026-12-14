@@ -484,6 +484,7 @@ Der Bezirk ${district} hat uns zusätzliche Informationen zur individuellen Gie�
 		publicPumps: "Öffentliche Pumpen",
 		myAdoptedTrees: "Meine adoptierten Bäume",
 		allAdoptedTrees: "Adoptierte Bäume",
+		sponsoredTrees: "Bäume mit Baumpatenschaft",
 		lastWateredTrees: "Zuletzt gegossene Bäume",
 		treeAge: "Baumalter",
 		show: "Anzeigen",

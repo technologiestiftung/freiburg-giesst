@@ -15,6 +15,7 @@ export function useMapConstants() {
 	const TREE_GRAY_COLOR = fullConfig.theme.colors["gdk-tree-gray"];
 	const TREE_YELLOW_COLOR = fullConfig.theme.colors["gdk-tree-yellow"];
 	const TREE_ORANGE_COLOR = fullConfig.theme.colors["gdk-tree-orange"];
+	const TREE_SPONSORED_COLOR = fullConfig.theme.colors["gdk-purple"];
 
 	const MAP_MIN_ZOOM_LEVEL = parseInt(import.meta.env.VITE_MAP_MIN_ZOOM_LEVEL);
 	const MAP_INITIAL_ZOOM_LEVEL = parseInt(
@@ -69,6 +70,7 @@ export function useMapConstants() {
 		TREE_GRAY_COLOR,
 		TREE_YELLOW_COLOR,
 		TREE_ORANGE_COLOR,
+		TREE_SPONSORED_COLOR,
 		mapTreeZoomedInOffset,
 		pumpUpdateLink,
 	};

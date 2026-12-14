@@ -254,6 +254,7 @@ interface Filter {
 	publicPumps: string;
 	myAdoptedTrees: string;
 	allAdoptedTrees: string;
+	sponsoredTrees: string;
 	lastWateredTrees: string;
 	treeAge: string;
 	show: string;

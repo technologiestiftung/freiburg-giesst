@@ -14,6 +14,7 @@ export interface FilterState {
 	isPumpsVisible: boolean;
 	areOnlyAllAdoptedTreesVisible: boolean;
 	areLastWateredTreesVisible: boolean;
+	areSponsoredTreesVisible: boolean;
 	isFilterViewVisible: boolean;
 	isSomeFilterActive: () => boolean;
 	getAmountOfActiveFilters: () => number;
@@ -27,6 +28,7 @@ export interface FilterState {
 	setShowPumps: (showPumps: boolean) => void;
 	setAreOnlyAllAdoptedTreesVisible: (showOnlyAllAdoptedTrees: boolean) => void;
 	setAreLastWateredTreesVisible: (showLastWateredTrees: boolean) => void;
+	setAreSponsoredTreesVisible: (showSponsoredTrees: boolean) => void;
 	showFilterView: () => void;
 	hideFilterView: () => void;
 	toggleFilterView: () => void;
@@ -48,6 +50,7 @@ const treeAgeUrlKeyMax = "treeAgeMax";
 const isPumpsVisibleUrlKey = "isPumpsVisible";
 const areOnlyAllAdoptedTreesVisibleKey = "areOnlyAllAdoptedTreesVisible";
 const areLastWateredTreesVisibleKey = "isLastWateredTreesVisible";
+const areSponsoredTreesVisibleKey = "areSponsoredTreesVisible";
 const zoomUrlKey = "zoom";
 const latUrlKey = "lat";
 const lngUrlKey = "lng";
@@ -63,6 +66,10 @@ const areOnlyAllAdoptedTreesVisibleSearch = new URL(
 const areLastWateredTreesVisibleSearch = new URL(
 	window.location.href,
 ).searchParams.get(areLastWateredTreesVisibleKey);
+
+const areSponsoredTreesVisibleSearch = new URL(
+	window.location.href,
+).searchParams.get(areSponsoredTreesVisibleKey);
 
 const ageRangeMinSearch = new URL(window.location.href).searchParams.get(
 	treeAgeUrlKeyMin,
@@ -102,6 +109,8 @@ export const useFilterStore = create<FilterState>()((set, get) => ({
 
 	areLastWateredTreesVisible: areLastWateredTreesVisibleSearch === "true",
 
+	areSponsoredTreesVisible: areSponsoredTreesVisibleSearch === "true",
+
 	isFilterViewVisible: false,
 
 	lat: latSearch ? parseFloat(latSearch) : useMapConstants().MAP_CENTER_LAT,
@@ -115,7 +124,8 @@ export const useFilterStore = create<FilterState>()((set, get) => ({
 			get().treeAgeRange.max !== initialTreeAgeRange.max ||
 			get().isPumpsVisible ||
 			get().areLastWateredTreesVisible ||
-			get().areOnlyAllAdoptedTreesVisible
+			get().areOnlyAllAdoptedTreesVisible ||
+			get().areSponsoredTreesVisible
 		);
 	},
 	getAmountOfActiveFilters: () => {
@@ -137,6 +147,10 @@ export const useFilterStore = create<FilterState>()((set, get) => ({
 		}
 
 		if (get().areLastWateredTreesVisible) {
+			amount = amount + 1;
+		}
+
+		if (get().areSponsoredTreesVisible) {
 			amount = amount + 1;
 		}
 
@@ -184,6 +198,17 @@ export const useFilterStore = create<FilterState>()((set, get) => ({
 		useUrlState.getState().setSearchParams(withoutAdoptedTrees);
 	},
 
+	setAreSponsoredTreesVisible: (showSponsoredTrees) => {
+		set({ areSponsoredTreesVisible: showSponsoredTrees });
+
+		const updatedSearchParams = replaceUrlSearchParam(
+			currentUrl(),
+			areSponsoredTreesVisibleKey,
+			[showSponsoredTrees ? "true" : "false"],
+		);
+		useUrlState.getState().setSearchParams(updatedSearchParams);
+	},
+
 	setTreeAgeRange: (min, max) => {
 		set({ treeAgeRange: { min, max } });
 
@@ -228,11 +253,13 @@ export const useFilterStore = create<FilterState>()((set, get) => ({
 		useUrlState.getState().removeSearchParam(isPumpsVisibleUrlKey);
 		useUrlState.getState().removeSearchParam(areOnlyAllAdoptedTreesVisibleKey);
 		useUrlState.getState().removeSearchParam(areLastWateredTreesVisibleKey);
+		useUrlState.getState().removeSearchParam(areSponsoredTreesVisibleKey);
 		set({
 			treeAgeRange: initialTreeAgeRange,
 			isPumpsVisible: false,
 			areOnlyAllAdoptedTreesVisible: false,
 			areLastWateredTreesVisible: false,
+			areSponsoredTreesVisible: false,
 		});
 	},
 

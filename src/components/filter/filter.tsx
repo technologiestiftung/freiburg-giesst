@@ -18,6 +18,8 @@ export const Filter: React.FC = () => {
 		resetFilters,
 		areLastWateredTreesVisible,
 		setAreLastWateredTreesVisible,
+		areSponsoredTreesVisible,
+		setAreSponsoredTreesVisible,
 	} = useFilterStore();
 
 	const onToggleAllAdoptedTrees = () => {
@@ -57,6 +59,15 @@ export const Filter: React.FC = () => {
 							name={i18n.filter.allAdoptedTrees}
 							onToggle={onToggleAllAdoptedTrees}
 							isEnabled={areOnlyAllAdoptedTreesVisible}
+						/>
+
+						<FilterSwitch
+							testId="filter-switch-sponsored"
+							name={i18n.filter.sponsoredTrees}
+							onToggle={() => {
+								setAreSponsoredTreesVisible(!areSponsoredTreesVisible);
+							}}
+							isEnabled={areSponsoredTreesVisible}
 						/>
 					</div>
 				</div>
